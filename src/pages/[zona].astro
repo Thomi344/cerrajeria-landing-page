@@ -90,7 +90,7 @@ const schemas = [
 
     <Opiniones region={zona.region} nombreZona={nombreLugar} />
 
-    <Faq region={zona.region} nombreZona={nombreLugar} propias={zona.faqs} limiteGenerales={4} />
+    <Faq region={zona.region} nombreZona={nombreLugar} propias={zona.faqs} limiteGenerales={barrio ? 2 : 4} />
 
     <Footer/>
 </Layout>

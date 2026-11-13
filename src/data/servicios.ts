@@ -81,7 +81,7 @@ export const servicios: Servicio[] = [
         faqs: [
             {
                 pregunta: '¿Abren cualquier marca de auto?',
-                respuesta: 'Trabajamos con la mayoría de las marcas y modelos que circulan en Argentina. Pasanos la marca, el modelo y el año y te confirmamos antes de ir.',
+                respuesta: 'Trabajamos con la mayoría de las marcas y modelos que circulan en Argentina. Pasanos la marca, el modelo y el año por WhatsApp y te confirmamos.',
             },
             {
                 pregunta: 'Perdí la única llave del auto, ¿pueden hacerme una nueva?',
@@ -144,7 +144,7 @@ export const servicios: Servicio[] = [
             'Querés reforzar la cerradura con un cilindro de mayor seguridad.',
         ],
         comoTrabajamos: [
-            { titulo: 'Identificamos la cerradura', texto: 'Cada marca y modelo de puerta de seguridad tiene su mecanismo. Con una foto de la cerradura podemos orientarte antes de ir.' },
+            { titulo: 'Identificamos la cerradura', texto: 'Cada marca y modelo de puerta de seguridad tiene su mecanismo. Con una foto de la cerradura podemos orientarte por WhatsApp.' },
             { titulo: 'Apertura cuidando el blindaje', texto: 'Priorizamos técnicas no destructivas para no dañar la estructura de la puerta.' },
             { titulo: 'Reparación o cambio', texto: 'Si la cerradura tiene arreglo, la reparamos; si no, te ofrecemos opciones de reemplazo.' },
         ],
