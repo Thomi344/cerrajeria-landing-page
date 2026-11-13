@@ -81,7 +81,13 @@ const businessSchema = {
             })(window,document,'script','dataLayer',gtmId);
         </script>
 
-        <link rel="icon" type="image/webp" href="/logo-icon.webp" />
+        <!-- Favicons e iconos de la app -->
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <meta name="theme-color" content="#0f172a" />
         <!-- Forzar precarga de la imagen LCP del Hero -->
         {ImageAutoHeroPreload && (
             <link rel="preload" as="image" imagesrcset={ImageAutoHeroPreload.srcSet.attribute} imagesizes={ImageAutoHeroPreload.attributes.sizes} fetchpriority="high" />
@@ -99,6 +105,8 @@ const businessSchema = {
         <meta property="og:image" content={ogImage} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:alt" content="Cerrajería Wally - Cerrajero 24hs en CABA y GBA" />
         <meta property="og:site_name" content="Cerrajería Wally" />
         <meta property="og:locale" content="es_AR" />
 
@@ -107,6 +115,7 @@ const businessSchema = {
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={ogImage} />
+        <meta name="twitter:image:alt" content="Cerrajería Wally - Cerrajero 24hs en CABA y GBA" />
         <meta name="google-site-verification" content={PUBLIC_GOOGLE_SITE_VERIFICATION} />
         
         <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
