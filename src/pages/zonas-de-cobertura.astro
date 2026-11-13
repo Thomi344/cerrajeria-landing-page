@@ -19,11 +19,10 @@ const migas: Miga[] = [
 
 <Layout title={title} description={description} schemas={[breadcrumbSchema(migas, Astro.site)]}>
     <Header />
+    <Breadcrumb migas={migas} />
     
-    <main class="pt-6 md:pt-10 pb-20 bg-fondo-base min-h-screen">
+    <main class="pt-12 md:pt-16 pb-20 bg-fondo-base min-h-screen">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
-
-            <Breadcrumb migas={migas} class="mb-10 md:mb-16" />
             
             <header class="text-center mb-16 animate-fade-in-up">
                 <h1 class="text-4xl sm:text-5xl font-black text-white uppercase tracking-tighter mb-4">

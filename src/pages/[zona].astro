@@ -10,6 +10,7 @@ import { zonas, nombreVisible } from '../data/zonas';
 import { limpiarParaUrl, urlZona } from '../utils/slug';
 import { breadcrumbSchema, servicioSchema, type Miga } from '../utils/schema';
 import Servicios from '../sections/Servicios.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import ZonaInfo from '../sections/ZonaInfo.astro';
 import Beneficios from '../sections/Beneficios.astro';
 import Galeria from '../sections/Galeria.astro';
@@ -71,11 +72,12 @@ const schemas = [
     >
     <Header nombreZona={nombreLugar} />
 
+    <Breadcrumb migas={migas} />
+
     <Hero
         nombreZona={nombreLugar}
         region={zona.region}
         barrios={barriosHero}
-        migas={migas}
     />
 
     <Servicios region={zona.region} nombreZona={nombreLugar} compacto />
