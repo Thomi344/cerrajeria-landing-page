@@ -15,7 +15,8 @@ export default defineConfig({
   site: PUBLIC_SITE_URL, // <-- 2. Tu dominio oficial (viene del .env)
   trailingSlash: 'always',
   integrations: [
-    sitemap(), ],
+    // --- lastmod: fecha del build, para que Google sepa cuándo se actualizó el sitio ---
+    sitemap({ lastmod: new Date() }), ],
   // <-- 3. Variables del .env validadas en el build (si falta alguna, el build avisa)
   env: {
     schema: {
