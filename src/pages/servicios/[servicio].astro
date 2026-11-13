@@ -1,0 +1,123 @@
+---
+// src/pages/servicios/[servicio].astro
+// --- Una página por cada servicio de src/data/servicios.ts ---
+
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../sections/Header.astro';
+import Footer from '../../sections/Footer.astro';
+import Opiniones from '../../sections/Opiniones.astro';
+import Faq from '../../sections/Faq.astro';
+import ZonasDestacadas from '../../sections/ZonasDestacadas.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Button from '../../components/button.astro';
+import { servicios, urlServicio } from '../../data/servicios';
+import { crearUrlWhatsapp, TELEFONO, TELEFONO_VISIBLE } from '../../utils/contacto';
+import { breadcrumbSchema, servicioSchema, type Miga } from '../../utils/schema';
+
+export const getStaticPaths = (() => {
+    return servicios.map((servicio) => ({
+        params: { servicio: servicio.slug },
+        props: { servicio },
+    }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { servicio } = Astro.props as Props;
+
+const urlWpp = crearUrlWhatsapp('CABA y GBA');
+const otrosServicios = servicios.filter((s) => s.slug !== servicio.slug);
+
+const migas: Miga[] = [
+    { nombre: 'Inicio', href: '/' },
+    { nombre: servicio.titulo, href: urlServicio(servicio.slug) },
+];
+
+const schemas = [
+    servicioSchema({
+        nombre: servicio.titulo,
+        descripcion: servicio.metaDescription,
+        url: urlServicio(servicio.slug),
+        areaServed: ['Ciudad Autónoma de Buenos Aires', 'Gran Buenos Aires'],
+    }, Astro.site),
+    breadcrumbSchema(migas, Astro.site),
+];
+---
+
+<Layout title={servicio.metaTitle} description={servicio.metaDescription} schemas={schemas}>
+    <Header />
+    <Breadcrumb migas={migas} />
+
+    <main>
+        <section class="pt-16 pb-16 md:pt-24 md:pb-20 bg-fondo-base">
+            <div class="max-w-4xl mx-auto px-4">
+                <span class="text-blue-400 font-semibold tracking-wider uppercase text-sm">Atención Inmediata 24/7</span>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tighter leading-none mt-4 mb-8 animate-fade-in-up">
+                    {servicio.h1}
+                </h1>
+                <div class="space-y-4 text-slate-300 text-base md:text-lg leading-relaxed">
+                    {servicio.intro.map((parrafo) => <p>{parrafo}</p>)}
+                </div>
+                <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                    <Button href={urlWpp} texto="Pedir cerrajero por WhatsApp" variante="whatsapp" />
+                    <a href={`tel:${TELEFONO}`} class="px-8 py-4 rounded-full font-bold text-lg transition-all flex items-center justify-center gap-2 shadow-lg bg-slate-800 hover:bg-slate-700 text-marca-suave border border-marca hover:shadow-marca/20">
+                        Llamar al {TELEFONO_VISIBLE}
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 md:py-24 bg-fondo-nav border-t border-borde">
+            <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white mb-6">¿Cuándo llamarnos?</h2>
+                    <ul class="space-y-3">
+                        {servicio.cuandoLlamar.map((situacion) => (
+                            <li class="flex items-start gap-3 text-slate-300">
+                                <svg aria-hidden="true" class="w-5 h-5 text-marca mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                {situacion}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white mb-6">Cómo trabajamos</h2>
+                    <ol class="space-y-6">
+                        {servicio.comoTrabajamos.map((paso, index) => (
+                            <li class="flex gap-4">
+                                <span class="w-10 h-10 rounded-full bg-marca text-white flex items-center justify-center font-bold flex-shrink-0">{index + 1}</span>
+                                <div>
+                                    <h3 class="text-white font-bold mb-1">{paso.titulo}</h3>
+                                    <p class="text-slate-400 text-sm md:text-base leading-relaxed">{paso.texto}</p>
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <Faq propias={servicio.faqs} limiteGenerales={2} />
+
+        <Opiniones />
+
+        <ZonasDestacadas titulo={`${servicio.titulo} en CABA y GBA`} />
+
+        <section class="py-16 bg-fondo-base border-t border-borde">
+            <div class="max-w-6xl mx-auto px-4">
+                <h2 class="text-2xl font-bold text-white mb-6">Otros servicios</h2>
+                <ul class="flex flex-wrap gap-3">
+                    {otrosServicios.map((otro) => (
+                        <li>
+                            <a href={urlServicio(otro.slug)} class="inline-block bg-fondo-card border border-borde rounded-full px-5 py-2 text-sm font-semibold text-slate-300 hover:border-marca/60 hover:text-white transition-colors">
+                                {otro.titulo}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <Footer />
+</Layout>

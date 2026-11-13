@@ -4,6 +4,8 @@ import ImageAutoHero from '../assets/images/AutoHero.webp';
 import { getImage } from 'astro:assets';
 import { zonas } from '../data/zonas';
 import { TELEFONO } from '../utils/contacto';
+import { NEGOCIO, perfilesOficiales } from '../data/negocio';
+import { idNegocio } from '../utils/schema';
 import { PUBLIC_GTM_ID, PUBLIC_GOOGLE_SITE_VERIFICATION } from 'astro:env/client';
 
 interface Props {
@@ -12,6 +14,7 @@ interface Props {
     nombreZona?: string;
     preloadHero?: boolean; // --- Solo las páginas con Hero precargan su imagen LCP ---
     noindex?: boolean;
+    schemas?: object[]; // --- JSON-LD extra de cada página (Service, BreadcrumbList, etc.) ---
 }
 
 const { 
@@ -19,7 +22,8 @@ const {
     description = "Cerrajero a domicilio 24 horas. Apertura de puertas, autos y cajas fuertes. Rápidos, limpios y con garantía en el día.",
     nombreZona = "CABA y GBA",
     preloadHero = false,
-    noindex = false
+    noindex = false,
+    schemas = []
 } = Astro.props;
 
 // --- Imagen del hero optimizada (mismos parámetros que en Hero.astro para reutilizar los archivos) ---
@@ -38,10 +42,11 @@ const ogImage = new URL('/SocialShare-1.jpg', Astro.site);
 const businessSchema = {
     "@context": "https://schema.org",
     "@type": "Locksmith",
-    "name": "Cerrajería Wally",
-    "image": new URL('/logo-icon.webp', Astro.site),
-    "@id": Astro.site,
+    "@id": idNegocio(Astro.site),
+    "name": NEGOCIO.nombre,
     "url": Astro.site,
+    "logo": new URL('/logo-1.webp', Astro.site),
+    "image": new URL('/logo-icon.webp', Astro.site),
     "telephone": TELEFONO,
     "priceRange": "$$",
     "address": {
@@ -49,10 +54,13 @@ const businessSchema = {
         "addressLocality": "Buenos Aires",
         "addressCountry": "AR"
     },
+    // --- Partidos y barrios principales donde se presta el servicio ---
     "areaServed": zonas.map((zona) => ({
-        "@type": "Place",
+        "@type": "AdministrativeArea",
         "name": zona.nombre
     })),
+    ...(perfilesOficiales.length > 0 ? { "sameAs": perfilesOficiales } : {}),
+    ...(NEGOCIO.googleBusinessUrl ? { "hasMap": NEGOCIO.googleBusinessUrl } : {}),
     "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": [
@@ -119,6 +127,9 @@ const businessSchema = {
         <meta name="google-site-verification" content={PUBLIC_GOOGLE_SITE_VERIFICATION} />
         
         <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+        {schemas.map((schema) => (
+            <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+        ))}
     </head>
     <body class="bg-fondo-base text-slate-200 selection:bg-blue-500/30">
         <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${PUBLIC_GTM_ID}`}

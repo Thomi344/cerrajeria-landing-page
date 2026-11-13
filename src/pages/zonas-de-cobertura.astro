@@ -3,17 +3,25 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../sections/Header.astro';
 import Footer from '../sections/Footer.astro'; 
-import { zonas } from '../data/zonas';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { zonas, nombreVisible } from '../data/zonas';
 import { urlZona } from '../utils/slug';
+import { breadcrumbSchema, type Miga } from '../utils/schema';
 
 const title = "Directorio de Zonas | Cerrajería Wally 24hs";
-const description = "Directorio completo de todas las zonas y barrios donde prestamos servicio de cerrajería de urgencia 24hs en Zona Sur y CABA.";
+const description = "Todas las zonas y barrios donde prestamos servicio de cerrajería de urgencia 24hs: Capital Federal, Zona Sur, Zona Norte, Zona Oeste y La Plata.";
+
+const migas: Miga[] = [
+    { nombre: 'Inicio', href: '/' },
+    { nombre: 'Zonas de cobertura', href: '/zonas-de-cobertura/' },
+];
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} schemas={[breadcrumbSchema(migas, Astro.site)]}>
     <Header />
+    <Breadcrumb migas={migas} />
     
-    <main class="pt-32 pb-20 bg-fondo-base min-h-screen">
+    <main class="pt-16 pb-20 bg-fondo-base min-h-screen">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
             
             <header class="text-center mb-16 animate-fade-in-up">
@@ -47,9 +55,9 @@ const description = "Directorio completo de todas las zonas y barrios donde pres
                                     {zona.barrios.map(barrio => (
                                         <li>
                                             {/* Link a cada barrio individual (ej: /cerrajero-zona-banfield/) */}
-                                            <a href={urlZona(barrio)} class="text-slate-400 text-sm hover:text-white hover:underline transition-colors flex items-center gap-2 group">
+                                            <a href={urlZona(barrio.nombre)} class="text-slate-400 text-sm hover:text-white hover:underline transition-colors flex items-center gap-2 group">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-borde group-hover:bg-marca transition-colors"></span>
-                                                Cerrajero en {barrio}
+                                                Cerrajero en {nombreVisible(barrio)}
                                             </a>
                                         </li>
                                     ))}

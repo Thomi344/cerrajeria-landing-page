@@ -1,12 +1,14 @@
 ---
 // ---- Pagina de diseño de la seccion Servicios ----
 import TarjetaServicio from '../components/TarjetasServicios.astro';
+import { servicios, urlServicio } from '../data/servicios';
 
 interface Props {
     region?: string;
     nombreZona?: string;
+    compacto?: boolean; // --- En las páginas de zona ocultamos el texto genérico (lo reemplaza ZonaInfo) ---
 }
-const { region, nombreZona = "tu zona" } = Astro.props;
+const { region, nombreZona = "CABA y GBA", compacto = false } = Astro.props;
 ---
 
 <section class="py-20 md:py-25 bg-fondo-nav">
@@ -17,34 +19,20 @@ const { region, nombreZona = "tu zona" } = Astro.props;
                 Servicios de Cerrajería en <span class="text-blue-500">{nombreZona}</span>
             </h2>
             <p class="text-slate-400 max-w-2xl mx-auto text-lg">
-                Brindamos soluciones rápidas y garantizadas en {nombreZona} {region ? `y toda la ${region}` : 'para tu seguridad'}.
+                Brindamos soluciones rápidas y garantizadas en {nombreZona}{region ? ` y el resto de ${region}` : ''}. Elegí el servicio que necesitás para ver cómo trabajamos.
             </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
         
-            <TarjetaServicio 
-                titulo="Apertura de Puertas" 
-                descripcion={`Abrimos puertas comunes y blindadas (Pentágono, blindajes) en ${nombreZona}. Técnicas no destructivas para cerraduras Acytra, Trabex y Privé.`}
-            >
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
-            </TarjetaServicio>
-
-            <TarjetaServicio 
-                titulo="Cerrajería Automotor" 
-                descripcion="Especialistas en apertura de vehículos sin daños. Realizamos copias de llaves codificadas, telemandos y reparación de tambores de arranque."
-            >
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"></path></svg>
-            </TarjetaServicio>
-
-            <TarjetaServicio 
-                titulo="Cambios y Reparaciones" 
-                descripcion="Instalación de cerrojos multipunto, cambios de combinación y service de cajas fuertes. Reforzamos la seguridad de tu hogar o comercio."
-            >
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"></path></svg>
-            </TarjetaServicio>
+            {servicios.map((servicio) => (
+                <TarjetaServicio titulo={servicio.titulo} descripcion={servicio.resumen} href={urlServicio(servicio.slug)}>
+                    <svg aria-hidden="true" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={servicio.icono}></path></svg>
+                </TarjetaServicio>
+            ))}
 
         </div>
+        {!compacto && (
         <div class="mt-20 p-5 md:p-10 bg-fondo-card rounded-3xl border border-borde shadow-lg shadow-marca/5">
             
             <div class="flex items-center gap-4 mb-6">
@@ -75,5 +63,6 @@ const { region, nombreZona = "tu zona" } = Astro.props;
                 <span class="bg-fondo-base px-3 py-1 rounded-full border border-borde">Cambio de Combinación</span>
         </div>
         </div>
+        )}
     </div>
 </section>

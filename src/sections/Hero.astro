@@ -9,21 +9,17 @@ import { crearUrlWhatsapp } from "../utils/contacto";
 interface Props {
     nombreZona?: string;
     region?: string;
-    barrios?: string[]; // --- Array de textos ---
+    titulo?: string; // --- Comienzo del H1 (la parte resaltada en azul es nombreZona) ---
+    barrios?: { nombre: string; href: string }[]; // --- Barrios cercanos con su link ---
 }
 
 const { 
-    nombreZona = "tu zona", 
-    region = "AMBA",
+    nombreZona = "CABA y GBA", 
+    region = "CABA y el Gran Buenos Aires",
+    titulo = 'Cerrajería de Urgencia en',
     barrios = [] //  --- Array vacío por defecto por si estamos en la /Home ---
 } = Astro.props;
 
-
-// --- Si hay barrios, arma el texto. Si no (ej: en la Home), muestra un texto genérico. ---
-const textoBarrios = barrios.length > 0 
-    ? `Atención inmediata en ${barrios.join(', ')} y zonas cercanas.`
-    : `Cobertura completa en Zona Sur, CABA, Zona Norte y alrededores.`;
-    
 // --- En la Home no llega zona: el mensaje usa el valor por defecto ("CABA y GBA") ---
 const urlWpp = crearUrlWhatsapp(Astro.props.nombreZona);
 
@@ -60,11 +56,16 @@ const imagenesFondo = [
             </span>
             
             <h1 class="text-5xl md:text-7xl font-extrabold mb-6 animate-fade-in-up animate-delay-100 tracking-tighter leading-none">
-                Cerrajería de Urgencia en <span class="text-blue-500">{nombreZona}</span>
+                {titulo} <span class="text-blue-500">{nombreZona}</span>
             </h1>
             
             <p class="text-lg md:text-xl text-slate-100 max-w-3xl mb-10 animate-fade-in-up animate-delay-200 leading-relaxed">
-                Servicio integral de cerrajería en <strong>{region}</strong>. {textoBarrios} 
+                Servicio integral de cerrajería en <strong>{region}</strong>.
+                {barrios.length > 0
+                    ? <>Atención inmediata en {barrios.map((barrio, index) => (
+                        <>{index > 0 && ', '}<a href={barrio.href} class="underline decoration-blue-500/60 underline-offset-4 hover:text-blue-400 transition-colors">{barrio.nombre}</a></>
+                      ))} y zonas cercanas.</>
+                    : 'Cobertura en Capital Federal, Zona Sur, Zona Norte, Zona Oeste y La Plata.'}
                 <br/> Especialistas en <strong>aperturas sin romper</strong>, cambio de combinaciones, 
                 instalación de cerraduras de alta seguridad y reparación de sistemas digitales. 
                 Seguridad para hogares, comercios y vehículos.

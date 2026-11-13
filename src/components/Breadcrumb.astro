@@ -1,0 +1,22 @@
+---
+// ---- Migas de pan visibles (el schema BreadcrumbList se arma en cada página) ----
+import type { Miga } from '../utils/schema';
+
+interface Props {
+    migas: Miga[];
+}
+const { migas } = Astro.props;
+---
+
+<nav aria-label="Ruta de navegación" class="bg-fondo-nav border-b border-borde">
+    <ol class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2 text-xs md:text-sm text-slate-400">
+        {migas.map((miga, index) => (
+            <li class="flex items-center gap-2">
+                {index > 0 && <span aria-hidden="true" class="text-slate-600">/</span>}
+                {index === migas.length - 1
+                    ? <span aria-current="page" class="text-slate-200 font-semibold">{miga.nombre}</span>
+                    : <a href={miga.href} class="hover:text-marca transition-colors">{miga.nombre}</a>}
+            </li>
+        ))}
+    </ol>
+</nav>

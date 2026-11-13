@@ -6,54 +6,91 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../sections/Header.astro';
 import Hero from '../sections/Hero.astro';
 import Footer from '../sections/Footer.astro';
-import { zonas } from '../data/zonas';
-import { limpiarParaUrl } from '../utils/slug';
+import { zonas, nombreVisible } from '../data/zonas';
+import { limpiarParaUrl, urlZona } from '../utils/slug';
+import { breadcrumbSchema, servicioSchema, type Miga } from '../utils/schema';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import Servicios from '../sections/Servicios.astro';
+import ZonaInfo from '../sections/ZonaInfo.astro';
 import Beneficios from '../sections/Beneficios.astro';
 import Galeria from '../sections/Galeria.astro';
 import Opiniones from '../sections/Opiniones.astro';
 import Faq from '../sections/Faq.astro';
 
 export const getStaticPaths = (() => {
-    // --- Mapeamos cada zona (y cada barrio) para crear su página automáticamente ---
+    // --- Una página por zona principal y una por cada barrio ---
     // Ej: /cerrajero-zona-lomas-de-zamora/ y /cerrajero-zona-banfield/
-    return zonas.flatMap((zonaData) =>
-        [zonaData.nombre, ...zonaData.barrios].map((nombreDinamico) => ({
-            params: { zona: `cerrajero-zona-${limpiarParaUrl(nombreDinamico)}` },
-            props: { infoZona: { ...zonaData, nombreDinamico } },
-        }))
-    );
+    return zonas.flatMap((zona) => [
+        {
+            params: { zona: `cerrajero-zona-${limpiarParaUrl(zona.nombre)}` },
+            props: { zona, barrio: undefined },
+        },
+        ...zona.barrios.map((barrio) => ({
+            params: { zona: `cerrajero-zona-${limpiarParaUrl(barrio.nombre)}` },
+            props: { zona, barrio },
+        })),
+    ]);
 }) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 // --- Recibimos la información de la zona en la que estamos parados ---
-const { infoZona } = Astro.props as Props;
+const { zona, barrio } = Astro.props as Props;
+const nombreLugar = barrio ? nombreVisible(barrio) : zona.nombre;
+
+// --- Links del Hero: en la zona principal sus barrios; en un barrio, sus vecinos ---
+const barriosHero = zona.barrios
+    .filter((b) => b.nombre !== barrio?.nombre)
+    .map((b) => ({ nombre: nombreVisible(b), href: urlZona(b.nombre) }));
+
+const migas: Miga[] = [
+    { nombre: 'Inicio', href: '/' },
+    { nombre: 'Zonas de cobertura', href: '/zonas-de-cobertura/' },
+    ...(barrio ? [{ nombre: zona.nombre, href: urlZona(zona.nombre) }] : []),
+    { nombre: nombreLugar, href: Astro.url.pathname },
+];
+
+const description = `Cerrajero 24hs en ${nombreLugar} (${zona.region}): apertura de puertas sin romper, autos, cambio de combinación y puertas blindadas. Presupuesto antes de ir.`;
+
+const schemas = [
+    servicioSchema({
+        nombre: `Cerrajería de urgencia en ${nombreLugar}`,
+        descripcion: description,
+        url: Astro.url.pathname,
+        areaServed: nombreLugar,
+    }, Astro.site),
+    breadcrumbSchema(migas, Astro.site),
+];
 ---
 
 <Layout
-    title={`Cerrajero de Urgencia en ${infoZona.nombreDinamico} | 24 Horas | Wally`}
-    description={`¿Necesitás un cerrajero rápido en ${infoZona.nombreDinamico}? Apertura de autos, casas y cajas fuertes las 24hs. Servicio garantizado en ${infoZona.region}.`}
-    nombreZona={infoZona.nombreDinamico}
+    title={`Cerrajero en ${nombreLugar} 24 Horas | Urgencias | Cerrajería Wally`}
+    description={description}
+    nombreZona={nombreLugar}
     preloadHero
+    schemas={schemas}
     >
-    <Header nombreZona={infoZona.nombreDinamico} />
+    <Header nombreZona={nombreLugar} />
+
+    <Breadcrumb migas={migas} />
 
     <Hero
-        nombreZona={infoZona.nombreDinamico}
-        region={infoZona.region}
-        barrios={infoZona.barrios}
+        nombreZona={nombreLugar}
+        region={zona.region}
+        barrios={barriosHero}
     />
 
-    <Servicios region={infoZona.region} nombreZona={infoZona.nombreDinamico} />
+    <Servicios region={zona.region} nombreZona={nombreLugar} compacto />
 
-    <Beneficios region={infoZona.region} nombreZona={infoZona.nombreDinamico} />
+    <ZonaInfo zona={zona} barrio={barrio} />
 
-    <Galeria region={infoZona.region} nombreZona={infoZona.nombreDinamico} />
+    <Beneficios region={zona.region} nombreZona={nombreLugar} mostrarTextoSeo={false} />
 
-    <Opiniones region={infoZona.region} nombreZona={infoZona.nombreDinamico} />
+    <Galeria region={zona.region} nombreZona={nombreLugar} />
 
-    <Faq region={infoZona.region} nombreZona={infoZona.nombreDinamico} />
+    <Opiniones region={zona.region} nombreZona={nombreLugar} />
+
+    <Faq region={zona.region} nombreZona={nombreLugar} propias={zona.faqs} limiteGenerales={4} />
 
     <Footer/>
 </Layout>

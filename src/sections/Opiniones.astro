@@ -1,10 +1,17 @@
 ---
 // ---- Pagina de diseño de la seccion Opniones ----
+import { NEGOCIO } from '../data/negocio';
+
 interface Props {
     region?: string;
     nombreZona?: string;
 }
 const { region } = Astro.props;
+const lugar = region ? `de ${region}` : 'de CABA y GBA';
+// --- La cifra solo se muestra si está cargada en src/data/negocio.ts ---
+const textoClientes = NEGOCIO.clientesAtendidos
+    ? `Más de ${NEGOCIO.clientesAtendidos} vecinos ${lugar} ya confiaron en nuestro servicio de cerrajería.`
+    : `Vecinos ${lugar} que ya confiaron en nuestro servicio de cerrajería.`;
 //--- las reseñas reales de Google Mi Negocio ---
 const resenas = [
     {
@@ -33,7 +40,7 @@ const resenas = [
                 Lo que dicen nuestros <span class="text-blue-500">clientes</span>
             </h2>
             <p class="text-slate-400 max-w-2xl mx-auto text-lg">
-                Más de 500 vecinos {region ? `de ${region}` : 'de la zona'} ya confiaron en nuestro servicio de cerrajería. Su tranquilidad es nuestra mejor garantía.
+                {textoClientes} Su tranquilidad es nuestra mejor garantía.
             </p>
         </div>
 
@@ -77,5 +84,14 @@ const resenas = [
             ))}
 
         </div>
+
+        {NEGOCIO.googleBusinessUrl && (
+            <div class="mt-12 text-center">
+                <a href={NEGOCIO.googleBusinessUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-blue-500 font-bold hover:text-blue-400 transition-colors uppercase tracking-wider text-sm group">
+                    Ver todas las reseñas en Google
+                    <span aria-hidden="true" class="transform group-hover:translate-x-1 transition-transform">→</span>
+                </a>
+            </div>
+        )}
     </div>
 </section>

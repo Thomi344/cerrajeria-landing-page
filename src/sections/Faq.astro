@@ -1,13 +1,20 @@
 ---
 // ---- Pagina de diseño de la seccion Preguntas Frecuentes ----
 
+interface Faq {
+    pregunta: string;
+    respuesta: string;
+}
+
 interface Props {
     region?: string;
     nombreZona?: string;
+    propias?: Faq[];          // --- Preguntas específicas de la zona o del servicio (van primero) ---
+    limiteGenerales?: number; // --- Cuántas preguntas generales mostrar después (por defecto todas) ---
 }
-const { region } = Astro.props;
-// --- Array de preguntas estratégicas para SEO ---
-const faqs = [
+const { region, propias = [], limiteGenerales } = Astro.props;
+// --- Array de preguntas generales ---
+const generales: Faq[] = [
     {
         pregunta: "¿Cuánto demora en llegar el cerrajero a domicilio?",
         respuesta: `Entendemos que una urgencia no puede esperar. Si te quedaste afuera de tu casa o auto, nuestro tiempo de llegada promedio es de 15 a 30 minutos en toda la zona de ${region || 'cobertura'}. Tenemos móviles distribuidos estratégicamente para garantizar un <strong>servicio de cerrajería 24 horas</strong> rápido y efectivo.`
@@ -37,6 +44,8 @@ const faqs = [
         respuesta: "No intentes forzar la puerta ni romper el vidrio. Nuestro servicio de <strong>cerrajería automotor</strong> cuenta con ganzúas especiales y herramientas de descompresión para abrir tu vehículo (incluso baúles) en minutos, sin rayar la pintura ni doblar el marco de la puerta."
     }
 ];
+const faqs = [...propias, ...generales.slice(0, limiteGenerales ?? generales.length)];
+
 // 1. Limpiamos las etiquetas HTML (como <strong>) para que Google lea texto puro en el JSON
 const stripHtml = (html: string) => html.replace(/<[^>]*>?/gm, '');
 

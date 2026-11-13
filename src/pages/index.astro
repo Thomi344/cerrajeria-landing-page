@@ -8,15 +8,21 @@ import Beneficios from '../sections/Beneficios.astro';
 import Galeria from '../sections/Galeria.astro';
 import Opiniones from '../sections/Opiniones.astro';
 import Faq from '../sections/Faq.astro';
+import ZonasDestacadas from '../sections/ZonasDestacadas.astro';
+
+// --- La Home es la página "hub": habla de toda el área de cobertura y enlaza a zonas y servicios ---
+const nombreZona = "CABA y GBA";
+const region = "Capital Federal y el Gran Buenos Aires";
 ---
 
 <Layout preloadHero>
-    <Header/>
-    <Hero nombreZona="CABA y GBA" />
-    <Servicios/>
-    <Galeria/>
-    <Beneficios/>
-    <Opiniones/>
-    <Faq/>
+    <Header nombreZona={nombreZona} />
+    <Hero titulo="Cerrajero 24hs en" nombreZona={nombreZona} region={region} />
+    <Servicios nombreZona={nombreZona} />
+    <ZonasDestacadas />
+    <Galeria nombreZona={nombreZona} />
+    <Beneficios nombreZona={nombreZona} />
+    <Opiniones />
+    <Faq />
     <Footer/>
 </Layout>

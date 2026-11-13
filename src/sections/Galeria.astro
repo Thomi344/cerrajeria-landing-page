@@ -11,9 +11,11 @@ interface Props {
     region?: string;
     nombreZona?: string;
 }
-const { region, nombreZona = "tu zona" } = Astro.props;
+const { region, nombreZona = "CABA y GBA" } = Astro.props;
 // --- URL directa del video de TikTok subida a Cloudinary ---
 const urlVideo = "https://res.cloudinary.com/dcjy0mij8/video/upload/vc_auto,q_auto/v1775086772/video-1-tik-tok_txREvfCQ_ejphn6.mp4";
+// --- Poster: Cloudinary genera un cuadro del propio video (so_2 = segundo 2) en lugar de usar el logo ---
+const urlPoster = "https://res.cloudinary.com/dcjy0mij8/video/upload/so_2,w_640,q_auto/v1775086772/video-1-tik-tok_txREvfCQ_ejphn6.jpg";
 
 // --- Usamos las variables importadas ---
 const trabajos = [
@@ -54,8 +56,9 @@ const trabajos = [
                     controls
                     preload="none"
                     aria-label="Video de una apertura de cerradura realizada por Cerrajería Wally"
+                    aria-describedby="descripcion-video"
                     playsinline
-                    poster="/logo-icon.webp"
+                    poster={urlPoster}
                     class="w-full aspect-[3/4] object-cover group-hover:scale-105 transition-transform duration-500"
                 >
                     <source src={urlVideo} type="video/mp4" />
@@ -66,6 +69,7 @@ const trabajos = [
                     <h3 class="text-lg md:text-xl font-bold text-white mb-1 leading-tight">Apertura en Acción</h3>
                     <p class="text-marca-suave text-xs font-semibold tracking-wide uppercase">Video del Laburo</p>
                 </div>
+                <p id="descripcion-video" class="sr-only">Un técnico de Cerrajería Wally realiza la apertura de una cerradura sin romperla.</p>
             </div>
 
             {trabajos.map((trabajo) => (

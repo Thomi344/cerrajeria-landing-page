@@ -3,12 +3,14 @@
 interface Props {
     titulo: string;
     descripcion: string;
+    href?: string; // --- Si llega, la tarjeta entera es un link a la página del servicio ---
 }
 
-const { titulo, descripcion } = Astro.props;
+const { titulo, descripcion, href } = Astro.props;
+const Contenedor = href ? 'a' : 'div';
 ---
 
-<div class="bg-fondo-card border border-borde p-6 md:p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 hover:shadow-xl hover:shadow-marca/10 group">
+<Contenedor href={href} class="block bg-fondo-card border border-borde p-6 md:p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 hover:shadow-xl hover:shadow-marca/10 group">
     
     <div class="flex items-center gap-4 mb-4">
         
@@ -24,5 +26,12 @@ const { titulo, descripcion } = Astro.props;
     <p class="text-slate-400 leading-relaxed text-sm md:text-base">
         {descripcion}
     </p>
+
+    {href && (
+        <span class="mt-4 inline-flex items-center gap-2 text-marca-suave text-sm font-semibold group-hover:text-white transition-colors">
+            Ver servicio
+            <span aria-hidden="true" class="transform group-hover:translate-x-1 transition-transform">→</span>
+        </span>
+    )}
     
-</div>
+</Contenedor>
