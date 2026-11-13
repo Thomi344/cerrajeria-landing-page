@@ -6,12 +6,14 @@ import { urlZona } from '../utils/slug';
 
 interface Props {
     titulo?: string;
+    fondo?: string;     // --- Clase de fondo de la sección ---
+    compacto?: boolean; // --- 3 columnas y todo cerrado (páginas de servicio) ---
 }
-const { titulo = 'Zonas donde trabajamos' } = Astro.props;
+const { titulo = 'Zonas donde trabajamos', fondo = 'bg-fondo-base', compacto = false } = Astro.props;
 
 ---
 
-<section class="py-20 md:py-28 bg-fondo-base border-t border-borde">
+<section class={`w-full ${compacto ? 'py-16 md:py-20' : 'py-20 md:py-28'} ${fondo} border-t border-borde`}>
     <div class="max-w-6xl mx-auto px-4">
 
         <div class="mb-10 animate-fade-in-up">
@@ -21,13 +23,13 @@ const { titulo = 'Zonas donde trabajamos' } = Astro.props;
             </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 items-start">
+        <div class={`grid grid-cols-1 md:grid-cols-2 ${compacto ? 'lg:grid-cols-3' : ''} gap-x-8 items-start`}>
             {zonas.map((zona, index) => (
                 <details
-                    class="group border-t border-borde last:border-b md:[&:nth-last-child(-n+2)]:border-b [&_summary::-webkit-details-marker]:hidden"
-                    open={index === 0}
+                    class={`group border-t border-borde [&_summary::-webkit-details-marker]:hidden ${compacto ? '' : 'last:border-b md:[&:nth-last-child(-n+2)]:border-b'}`}
+                    open={!compacto && index === 0}
                 >
-                    <summary class="flex justify-between items-center gap-4 py-5 cursor-pointer outline-none">
+                    <summary class={`flex justify-between items-center gap-4 ${compacto ? 'py-4' : 'py-5'} cursor-pointer outline-none`}>
                         <span class="text-lg">
                             <span class="font-bold text-white group-open:text-marca-suave transition-colors">{zona.nombre}</span>
                             <span class="text-slate-400"> · {zona.barrios.length} barrios</span>

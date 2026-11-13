@@ -5,8 +5,9 @@ import { NEGOCIO } from '../data/negocio';
 interface Props {
     region?: string;
     nombreZona?: string;
+    fondo?: string; // --- Clase de fondo de la sección (para alternar colores entre secciones) ---
 }
-const { region } = Astro.props;
+const { region, fondo = 'bg-fondo-base' } = Astro.props;
 const lugar = region ? `de ${region}` : 'de CABA y GBA';
 // --- La cifra solo se muestra si está cargada en src/data/negocio.ts ---
 const textoClientes = NEGOCIO.clientesAtendidos
@@ -32,7 +33,7 @@ const resenas = [
     ];
 ---
 
-<section class="py-20 md:py-32 bg-fondo-base border-t border-borde">
+<section class={`w-full py-20 md:py-32 ${fondo} border-t border-borde`}>
     <div class="max-w-6xl mx-auto px-4">
         
         <div class="text-center mb-16 animate-fade-in-up">

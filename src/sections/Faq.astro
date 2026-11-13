@@ -11,8 +11,10 @@ interface Props {
     nombreZona?: string;
     propias?: Faq[];          // --- Preguntas específicas de la zona o del servicio (van primero) ---
     limiteGenerales?: number; // --- Cuántas preguntas generales mostrar después (por defecto todas) ---
+    sinCaja?: boolean;        // --- Sin recuadro: las preguntas van directo sobre el fondo de la sección ---
+    fondo?: string;           // --- Clase de fondo de la sección (para alternar colores entre secciones) ---
 }
-const { region, propias = [], limiteGenerales } = Astro.props;
+const { region, propias = [], limiteGenerales, sinCaja = false, fondo = 'bg-fondo-nav' } = Astro.props;
 // --- Array de preguntas generales ---
 const generales: Faq[] = [
     {
@@ -64,7 +66,7 @@ const faqSchema = {
 };
 ---
 <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-<section class="py-20 md:py-32 bg-fondo-nav border-t border-borde">
+<section class={`w-full py-20 md:py-32 ${fondo} border-t border-borde`}>
     <div class="max-w-4xl mx-auto px-4">
         
         <div class="text-center mb-16 animate-fade-in-up">
@@ -76,12 +78,12 @@ const faqSchema = {
             </p>
         </div>
 
-        <div class="bg-fondo-card rounded-3xl border border-borde p-6 md:p-10 shadow-lg shadow-marca/5">
+        <div class={sinCaja ? 'border-t border-borde' : 'bg-fondo-card rounded-3xl border border-borde p-6 md:p-10 shadow-lg shadow-marca/5'}>
         
             {faqs.map((faq, index) => (
                 /* --- Etiqueta HTML nativa <details> (SEO sin JS) ---*/
                 /* --- Le sacamos la flechita  por defecto con [&_summary::-webkit-details-marker]:hidden ---*/
-                <details class={`group py-5 ${index !== faqs.length - 1 ? 'border-b border-borde' : ''} [&_summary::-webkit-details-marker]:hidden`}>
+                <details class={`group py-5 ${index !== faqs.length - 1 || sinCaja ? 'border-b border-borde' : ''} [&_summary::-webkit-details-marker]:hidden`}>
                 
                     <summary class="flex justify-between items-center font-bold cursor-pointer text-white md:text-lg hover:text-marca transition-colors outline-none pr-2">
                         <span>{faq.pregunta}</span>
