@@ -254,3 +254,18 @@ export const zonas: Zona[] = [
 
 // --- Nombre para mostrar en títulos (usa el nombre completo si existe) ---
 export const nombreVisible = (barrio: Barrio) => barrio.nombreCompleto ?? barrio.nombre;
+
+// --- Agrupación para la sección "Zonas donde trabajamos" (orden en que se muestran) ---
+export const gruposDeZonas = ['CABA', 'Zona Norte', 'Zona Oeste', 'Zona Sur', 'La Plata'] as const;
+export type GrupoZona = typeof gruposDeZonas[number];
+
+const grupoPorRegion: Record<string, GrupoZona> = {
+    'Capital Federal': 'CABA',
+    'Zona Norte': 'Zona Norte',
+    'Zona Oeste': 'Zona Oeste',
+    'Zona Sur': 'Zona Sur',
+    'Ezeiza y alrededores': 'Zona Sur',
+    'La Plata y Gran La Plata': 'La Plata',
+};
+
+export const grupoDeZona = (zona: Zona): GrupoZona => grupoPorRegion[zona.region] ?? 'Zona Sur';
