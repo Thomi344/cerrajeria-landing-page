@@ -16,18 +16,20 @@ export interface Servicio {
     faqs: { pregunta: string; respuesta: string }[];
 }
 
+// --- IMPORTANTE: en ningún texto del sitio se promete presupuesto o precio antes de ir ---
+
 export const servicios: Servicio[] = [
     {
         slug: 'apertura-de-puertas',
         titulo: 'Apertura de Puertas',
         h1: 'Apertura de puertas sin romper, las 24 horas',
         metaTitle: 'Apertura de Puertas sin Romper 24hs en CABA y GBA | Wally',
-        metaDescription: '¿Te quedaste afuera? Abrimos puertas de casas, departamentos y comercios sin romper la cerradura, las 24 horas en CABA y GBA. Presupuesto antes de ir.',
+        metaDescription: '¿Te quedaste afuera? Abrimos puertas de casas, departamentos y comercios sin romper la cerradura, las 24 horas en CABA y GBA.',
         resumen: 'Abrimos puertas comunes y de seguridad con técnicas no destructivas. Trabajamos con cerraduras Acytra, Trabex, Kallay y Privé.',
         icono: 'M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z',
         intro: [
             'Quedarse afuera de casa es una de las urgencias más comunes: llaves olvidadas adentro, perdidas o una cerradura que dejó de girar. En la mayoría de los casos la puerta se puede abrir sin romper nada.',
-            'Usamos técnicas de apertura no destructivas que respetan la cerradura y el marco. Si al revisar la cerradura vemos que hay que reemplazar alguna pieza, te lo explicamos y te pasamos el precio antes de seguir.',
+            'Usamos técnicas de apertura no destructivas que respetan la cerradura y el marco. Si al revisar la cerradura vemos que hay que reemplazar alguna pieza, te lo explicamos antes de seguir.',
         ],
         cuandoLlamar: [
             'Te quedaste afuera con las llaves adentro.',
@@ -37,7 +39,7 @@ export const servicios: Servicio[] = [
             'La puerta cerró con la llave puesta del lado de adentro.',
         ],
         comoTrabajamos: [
-            { titulo: 'Nos contás qué pasó', texto: 'Por WhatsApp o teléfono nos decís el tipo de puerta y cerradura. Con eso te damos un precio aproximado antes de salir.' },
+            { titulo: 'Nos contás qué pasó', texto: 'Por WhatsApp o teléfono nos decís el tipo de puerta y cerradura, así vamos con las herramientas adecuadas.' },
             { titulo: 'Abrimos sin romper', texto: 'En el lugar revisamos la cerradura y elegimos la técnica de apertura que no daña la puerta ni el marco.' },
             { titulo: 'Dejamos todo funcionando', texto: 'Si la cerradura quedó gastada o perdiste las llaves, te ofrecemos cambiar la combinación para que nadie más pueda entrar.' },
         ],
@@ -72,7 +74,7 @@ export const servicios: Servicio[] = [
             'Se partió la llave dentro de la cerradura del auto.',
         ],
         comoTrabajamos: [
-            { titulo: 'Nos pasás marca y modelo', texto: 'Con la marca, el modelo y el año del auto sabemos qué herramienta llevar y te damos un precio aproximado.' },
+            { titulo: 'Nos pasás marca y modelo', texto: 'Con la marca, el modelo y el año del auto sabemos qué herramienta llevar.' },
             { titulo: 'Vamos a donde estés', texto: 'Trabajamos en la calle, en tu casa o en un estacionamiento, las 24 horas.' },
             { titulo: 'Abrimos sin daños', texto: 'Usamos herramientas de apertura automotor que no rompen vidrios ni burletes.' },
         ],
@@ -108,7 +110,7 @@ export const servicios: Servicio[] = [
         ],
         comoTrabajamos: [
             { titulo: 'Revisamos tu cerradura', texto: 'Vemos la marca y el modelo para saber si conviene cambiar la combinación, el cilindro o la cerradura entera.' },
-            { titulo: 'Te pasamos el presupuesto', texto: 'Antes de empezar sabés cuánto vas a pagar y cuántas llaves nuevas te quedan.' },
+            { titulo: 'Hacemos el cambio', texto: 'Cambiamos la combinación o el cilindro en el momento, sin desarmar más de lo necesario.' },
             { titulo: 'Te entregamos las llaves nuevas', texto: 'Probamos la cerradura con vos y te entregamos el juego de llaves nuevo.' },
         ],
         faqs: [
@@ -144,7 +146,7 @@ export const servicios: Servicio[] = [
         comoTrabajamos: [
             { titulo: 'Identificamos la cerradura', texto: 'Cada marca y modelo de puerta de seguridad tiene su mecanismo. Con una foto de la cerradura podemos orientarte antes de ir.' },
             { titulo: 'Apertura cuidando el blindaje', texto: 'Priorizamos técnicas no destructivas para no dañar la estructura de la puerta.' },
-            { titulo: 'Reparación o cambio', texto: 'Si la cerradura tiene arreglo, la reparamos; si no, te ofrecemos opciones de reemplazo con precio claro.' },
+            { titulo: 'Reparación o cambio', texto: 'Si la cerradura tiene arreglo, la reparamos; si no, te ofrecemos opciones de reemplazo.' },
         ],
         faqs: [
             {

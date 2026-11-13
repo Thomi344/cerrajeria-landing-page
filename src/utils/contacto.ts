@@ -10,3 +10,9 @@ export const crearUrlWhatsapp = (nombreZona = "CABA y GBA") => {
     const mensaje = `Hola, entré a la web y necesito un cerrajero en ${nombreZona}`;
     return `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 };
+
+// --- Link de WhatsApp con el servicio puntual de la página (ej: "Apertura de Autos") ---
+export const crearUrlWhatsappServicio = (nombreServicio: string) => {
+    const mensaje = `Hola, entré a la web y necesito el servicio de ${nombreServicio}`;
+    return `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+};
