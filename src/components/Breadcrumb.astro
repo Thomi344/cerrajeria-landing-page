@@ -1,6 +1,7 @@
 ---
 // ---- Migas de pan visibles (el schema BreadcrumbList se arma en cada página) ----
 // --- Barra delgada de fondo sólido: va justo debajo del Header y antes del Hero ---
+// --- Siempre en una sola línea: en móvil la letra es más chica y, si igual no entra, se desliza de costado ---
 import type { Miga } from '../utils/schema';
 
 interface Props {
@@ -10,11 +11,11 @@ const { migas } = Astro.props;
 ---
 
 <nav aria-label="Ruta de navegación" class="w-full bg-fondo-base border-b border-borde py-3">
-    <ol class="max-w-6xl mx-auto px-4 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs md:text-sm">
+    <ol class="max-w-6xl mx-auto px-4 flex flex-nowrap items-center gap-1 md:gap-1.5 text-[11px] sm:text-xs md:text-sm whitespace-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {migas.map((miga, index) => (
-            <li class="flex items-center gap-1.5">
+            <li class="flex items-center gap-1 md:gap-1.5 flex-shrink-0">
                 {index > 0 && (
-                    <svg aria-hidden="true" class="w-4 h-4 text-slate-600 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg>
+                    <svg aria-hidden="true" class="w-3 h-3 md:w-4 md:h-4 text-slate-600 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg>
                 )}
                 {index === migas.length - 1
                     ? <span aria-current="page" class="text-white font-semibold">{miga.nombre}</span>
