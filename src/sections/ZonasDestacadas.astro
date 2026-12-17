@@ -1,38 +1,68 @@
 ---
-// ---- Sección "Zonas donde trabajamos": un acordeón por zona (mismo orden que el directorio) ----
+// ---- Sección "Zonas donde trabajamos": un acordeón por región (CABA, Norte, Sur, Oeste, La Plata) ----
+// --- Adentro de cada región: un subtítulo por partido/zona y sus barrios como chips ---
 // --- Usa <details> nativo: funciona sin JS y todos los links quedan en el HTML (bueno para SEO) ---
-import { zonas, nombreVisible } from '../data/zonas';
+// --- Acordeón exclusivo: atributo `name` (navegadores nuevos) + script mínimo de respaldo ---
+import { zonas, nombreVisible, type Zona } from '../data/zonas';
 import { urlZona } from '../utils/slug';
 
 interface Props {
     titulo?: string;
     fondo?: string;     // --- Clase de fondo de la sección ---
-    compacto?: boolean; // --- 3 columnas y todo cerrado (páginas de servicio) ---
+    compacto?: boolean; // --- Menos aire y todo cerrado (páginas de servicio) ---
 }
 const { titulo = 'Zonas donde trabajamos', fondo = 'bg-fondo-base', compacto = false } = Astro.props;
 
+interface GrupoRegion {
+    nombre: string;
+    regiones: readonly string[]; // --- Valores de `zona.region` que caen en este grupo ---
+}
+
+// --- Orden de las regiones en pantalla. Ezeiza se muestra dentro de Zona Sur ---
+const gruposRegion: readonly GrupoRegion[] = [
+    { nombre: 'CABA', regiones: ['Capital Federal'] },
+    { nombre: 'Zona Norte', regiones: ['Zona Norte'] },
+    { nombre: 'Zona Sur', regiones: ['Zona Sur', 'Ezeiza y alrededores'] },
+    { nombre: 'Zona Oeste', regiones: ['Zona Oeste'] },
+    { nombre: 'La Plata', regiones: ['La Plata y Gran La Plata'] },
+];
+
+// --- Si se agrega una zona con una región nueva y no se mapea acá, el build falla (no se pierde ningún link) ---
+const sinGrupo = zonas.filter((z) => !gruposRegion.some((g) => g.regiones.includes(z.region)));
+if (sinGrupo.length > 0) {
+    throw new Error(`ZonasDestacadas: región sin grupo para ${sinGrupo.map((z) => `${z.nombre} (${z.region})`).join(', ')}`);
+}
+
+const grupos = gruposRegion
+    .map((grupo) => {
+        const zonasGrupo: Zona[] = zonas.filter((z) => grupo.regiones.includes(z.region));
+        const totalBarrios = zonasGrupo.reduce((total, z) => total + z.barrios.length, 0);
+        return { ...grupo, zonas: zonasGrupo, totalBarrios };
+    })
+    .filter((grupo) => grupo.zonas.length > 0);
 ---
 
 <section class={`w-full ${compacto ? 'py-16 md:py-20' : 'py-20 md:py-28'} ${fondo} border-t border-borde`}>
-    <div class="max-w-6xl mx-auto px-4">
+    <div class="max-w-4xl mx-auto px-4">
 
         <div class="mb-10 animate-fade-in-up">
             <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">{titulo}</h2>
             <p class="text-slate-400 text-base md:text-lg">
-                CABA y GBA. Si tu barrio no figura, escribinos igual: te decimos en cuánto llegamos.
+                CABA y GBA. Si tu barrio no figura, escribinos igual y te decimos si llegamos.
             </p>
         </div>
 
-        <div class={`grid grid-cols-1 md:grid-cols-2 ${compacto ? 'lg:grid-cols-3' : ''} gap-x-8 items-start`}>
-            {zonas.map((zona, index) => (
+        <div class="space-y-3" data-acordeon-zonas>
+            {grupos.map((grupo, index) => (
                 <details
-                    class={`group border-t border-borde [&_summary::-webkit-details-marker]:hidden ${compacto ? '' : 'last:border-b md:[&:nth-last-child(-n+2)]:border-b'}`}
+                    name="zonas-region"
+                    class="group bg-fondo-card/40 border border-borde rounded-xl overflow-hidden open:border-marca/50 transition-colors [&_summary::-webkit-details-marker]:hidden"
                     open={!compacto && index === 0}
                 >
-                    <summary class={`flex justify-between items-center gap-4 ${compacto ? 'py-4' : 'py-5'} cursor-pointer outline-none`}>
-                        <span class="text-lg">
-                            <span class="font-bold text-white group-open:text-marca-suave transition-colors">{zona.nombre}</span>
-                            <span class="text-slate-400"> · {zona.barrios.length} barrios</span>
+                    <summary class="flex justify-between items-center gap-4 px-5 py-4 md:px-6 md:py-5 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-marca-suave rounded-xl">
+                        <span class="flex items-baseline gap-3 min-w-0">
+                            <span class="text-lg md:text-xl font-bold text-white group-open:text-marca-suave transition-colors">{grupo.nombre}</span>
+                            <span class="text-xs md:text-sm text-slate-400 whitespace-nowrap">{grupo.totalBarrios} barrios</span>
                         </span>
                         <span class="text-marca transition-transform duration-300 group-open:rotate-180 flex-shrink-0">
                             <svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18">
@@ -41,19 +71,26 @@ const { titulo = 'Zonas donde trabajamos', fondo = 'bg-fondo-base', compacto = f
                         </span>
                     </summary>
 
-                    <div class="pb-8">
-                        <a href={urlZona(zona.nombre)} class="inline-block text-white font-bold mb-3 hover:text-marca-suave transition-colors">
-                            Cerrajero en {zona.nombre}
-                        </a>
-                        <ul class="flex flex-wrap gap-2">
-                            {zona.barrios.map((barrio) => (
-                                <li>
-                                    <a href={urlZona(barrio.nombre)} class="inline-block bg-fondo-card border border-borde rounded-md px-3 py-1.5 text-xs md:text-sm text-slate-300 hover:border-marca/60 hover:text-white transition-colors">
-                                        {nombreVisible(barrio)}
+                    <div class="px-5 pb-6 md:px-6 md:pb-7 border-t border-borde space-y-6 pt-5">
+                        {grupo.zonas.map((zona) => (
+                            <div>
+                                <h3 class="mb-3">
+                                    <a href={urlZona(zona.nombre)} class="inline-flex items-center gap-2 text-white font-bold hover:text-marca-suave transition-colors">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-marca flex-shrink-0" aria-hidden="true"></span>
+                                        Cerrajero en {zona.nombre}
                                     </a>
-                                </li>
-                            ))}
-                        </ul>
+                                </h3>
+                                <ul class="flex flex-wrap gap-2">
+                                    {zona.barrios.map((barrio) => (
+                                        <li>
+                                            <a href={urlZona(barrio.nombre)} class="inline-block bg-fondo-card border border-borde rounded-md px-3 py-1.5 text-xs md:text-sm text-slate-300 hover:border-marca/60 hover:text-white transition-colors">
+                                                {nombreVisible(barrio)}
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
                     </div>
                 </details>
             ))}
@@ -61,3 +98,19 @@ const { titulo = 'Zonas donde trabajamos', fondo = 'bg-fondo-base', compacto = f
 
     </div>
 </section>
+
+<script>
+    // --- Respaldo del acordeón exclusivo para navegadores sin soporte de <details name> ---
+    // --- Al abrir una región se cierran las demás; volver a tocarla la cierra (comportamiento nativo) ---
+    document.querySelectorAll<HTMLElement>('[data-acordeon-zonas]').forEach((contenedor) => {
+        const items = contenedor.querySelectorAll<HTMLDetailsElement>(':scope > details');
+        items.forEach((item) => {
+            item.addEventListener('toggle', () => {
+                if (!item.open) return;
+                items.forEach((otro) => {
+                    if (otro !== item && otro.open) otro.open = false;
+                });
+            });
+        });
+    });
+</script>
