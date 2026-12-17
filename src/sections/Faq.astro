@@ -19,7 +19,7 @@ const { region, propias = [], limiteGenerales, sinCaja = false, fondo = 'bg-fond
 const generales: Faq[] = [
     {
         pregunta: "¿Cuánto demora en llegar el cerrajero a domicilio?",
-        respuesta: `Entendemos que una urgencia no puede esperar. Si te quedaste afuera de tu casa o auto, nuestro tiempo de llegada promedio es de 15 a 30 minutos en toda la zona de ${region || 'cobertura'}. Tenemos móviles distribuidos estratégicamente para garantizar un <strong>servicio de cerrajería 24 horas</strong> rápido y efectivo.`
+        respuesta: `Depende de dónde estés y del momento del día. Escribinos por WhatsApp con tu ubicación y te decimos en cuánto podemos llegar a tu dirección en ${region || 'nuestra zona de cobertura'}. Mientras tanto, no fuerces la cerradura ni intentes sacar una llave partida: eso suele complicar la apertura. Tenemos <strong>guardia de cerrajería las 24 horas</strong>, también feriados y de madrugada.`
     },
     {
         pregunta: "¿Pueden abrir mi puerta blindada sin romper la cerradura?",
@@ -30,8 +30,8 @@ const generales: Faq[] = [
         respuesta: "Trabajamos con repuestos originales de todas las marcas líderes del mercado argentino: <strong>Trabex, Acytra, Kallay, Privé, Andif, Giaco</strong> y sistemas multipunto tipo Pentágono. Si necesitas un cambio de combinación o instalar un cerrojo de seguridad extra, te asesoramos con la mejor opción."
     },
     {
-        pregunta: "¿Cuánto cuesta un cerrajero de urgencia?",
-        respuesta: "El valor depende del tipo de cerradura y el horario, pero nos destacamos por tener <strong>precios justos y transparentes</strong>."
+        pregunta: "¿Atienden de madrugada, fines de semana y feriados?",
+        respuesta: "Sí. La guardia funciona <strong>las 24 horas, los 365 días del año</strong>, incluidos domingos, feriados y la madrugada. Escribinos por WhatsApp o llamanos a cualquier hora y coordinamos la salida hacia tu dirección."
     },
     {
         pregunta: "¿Cuáles son las formas de pago y dan garantía?",
@@ -43,7 +43,7 @@ const generales: Faq[] = [
     },
     {
         pregunta: "¿Qué hago si dejé las llaves adentro del auto o en el baúl?",
-        respuesta: "No intentes forzar la puerta ni romper el vidrio. Nuestro servicio de <strong>cerrajería automotor</strong> cuenta con ganzúas especiales y herramientas de descompresión para abrir tu vehículo (incluso baúles) en minutos, sin rayar la pintura ni doblar el marco de la puerta."
+        respuesta: "No intentes forzar la puerta ni romper el vidrio. Nuestro servicio de <strong>cerrajería automotor</strong> cuenta con ganzúas especiales y herramientas de descompresión para abrir tu vehículo (incluso baúles) sin rayar la pintura ni doblar el marco de la puerta."
     }
 ];
 const faqs = [...propias, ...generales.slice(0, limiteGenerales ?? generales.length)];
